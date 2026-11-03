@@ -76,7 +76,7 @@ void Detail::operator()(string n, string t, int c, int w) {
 
 int Detail::operator[](int index) {
 
-    string target = (index == 0) ? name : type;
+    string target = (index == 0) ? name : name;
     int cyrillic_chars = 0;
     for (unsigned char c : target) {
         if (c > 127) cyrillic_chars++;
