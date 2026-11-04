@@ -2,7 +2,7 @@
 #define ROBOT_H
 #include <iostream>
 
-// Базовий клас B1
+
 class B1 {
 protected:
     int voltage;
@@ -12,7 +12,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const B1& obj);
 };
 
-// Базовий клас B2
+
 class B2 {
 protected:
     int frequency;
@@ -22,7 +22,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const B2& obj);
 };
 
-// Клас D1 (наслідує B1 як public, B2 як private згідно з Варіантом 4)
+
 class D1 : public B1, private B2 {
 protected:
     int speed;
@@ -32,7 +32,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const D1& obj);
 };
 
-// Клас D2 (наслідує D1 як private)
+
 class D2 : private D1 {
 protected:
     int wheels;
@@ -42,7 +42,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const D2& obj);
 };
 
-// Клас D3 (наслідує D2 як public)
+
 class D3 : public D2 {
 protected:
     int weight;
