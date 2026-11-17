@@ -85,6 +85,7 @@ int Detail::operator[](int index) {
 }
 
 int Detail::operator+(const Detail& other) {
+    cout << "Class" << endl;
     return this->weight + other.weight;
 }
 
@@ -94,10 +95,12 @@ bool Detail::operator==(const Detail& other) {
 
 
 int operator+(const Detail& d, int extra_count) {
+    cout << "Дружня d + count" << endl;
     return d.count + extra_count;
 }
 
 int operator+(int extra_count, const Detail& d) {
+    cout << "Дружня count + d" << endl;
     return d.count + extra_count;
 }
 
