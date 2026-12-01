@@ -53,12 +53,14 @@ bool operator==(const Detail& d1, const Detail& d2) {
 }
 
 
-// Detail Detail::operator+(const Detail& other) const {
-//     return Detail(name, type, count + other.count, weight + other.weight);
-// }
+Detail Detail::operator+(const Detail& other)  {
+cout << "Function of class" << endl;
+    return Detail(name, type, count + other.count, weight + other.weight);
+}
 
 
 Detail operator+(const Detail& d1, const Detail& d2) {
+    cout << "Function of friend" << endl;
     return Detail(d1.name, d1.type, d1.count + d2.count, d1.weight + d2.weight);
 }
 

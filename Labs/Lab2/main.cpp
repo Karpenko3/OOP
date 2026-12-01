@@ -63,7 +63,8 @@ int main() {
                     cout << "Введіть номер першої деталі (1-3): "; cin >> n1;
                     cout << "Введіть номер другої деталі (1-3): "; cin >> n2;
                     if (n1 >= 1 && n1 <= 3 && n2 >= 1 && n2 <= 3) {
-                        Detail d_new = *(arr[n1-1]) + *(arr[n2-1]);
+                        // Detail d_new = *(arr[n1-1]) + *(arr[n2-1]);
+                        Detail d_new = *(arr[n1-1]) ->operator+ (*(arr[n2-1]));
                         cout << "\nРезультат додавання (нова деталь):" << endl;
                         cout << d_new << endl;
                     } else {

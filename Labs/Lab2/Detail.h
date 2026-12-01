@@ -15,11 +15,11 @@ public:
     Detail& operator=(const Detail& other); 
     // bool operator==(const Detail& other) const;
     friend bool operator==(const Detail& d1, const Detail& d2);
-    // Detail operator+(const Detail& other) const;
+    Detail operator+(const Detail& other) ;
     friend Detail operator+(const Detail& d1, const Detail& d2); 
     int operator[](int i);
     int operator()();
 
     friend ostream& operator<<(ostream& os, const Detail& d);
-    friend istream& operator>>(istream& is, Detail& d);
+    friend istream& operator>>(istream& in, Detail& d);
 };
