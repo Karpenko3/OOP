@@ -35,7 +35,6 @@ int main() {
         cout << "0. Вихід" << endl;
         cout << "Оберіть дію: ";
 
-        // ПОЧАТОК ЗАХИЩЕНОЇ ЗОНИ
         try {
             cin >> choice;
             if (cin.fail()) {
@@ -44,7 +43,7 @@ int main() {
 
             switch (choice) {
                 case 1:
-                    cout << "\n--- Склад деталей ---" << endl;
+                    cout << "\n Склад деталей :" << endl;
                     for (int i = 0; i < SIZE; i++) {
                         cout << "Деталь " << i + 1 << ": " << *(arr[i]) << endl;
                     }
@@ -123,7 +122,7 @@ int main() {
                     break;
                 }
 
-                case 7: // Збереження ОДНОГО об'єкта у бінарний файл
+                case 7: 
                 {
                     int n;
                     cout << "Яку деталь зберегти у файл? (1-3): ";
@@ -143,7 +142,7 @@ int main() {
                     break;
                 }
 
-                case 8: // Читання ОДНОГО об'єкта з файлу
+                case 8: 
                 {
                     ifstream in(FILENAME, ios::binary | ios::in);
                     if (!in.is_open()) {
@@ -175,7 +174,7 @@ int main() {
                     break;
                 }
 
-                case 9: // Збереження ВСЬОГО масиву у бінарний файл
+                case 9: 
                 {
                     ofstream out(FILENAME, ios::binary | ios::out);
                     if (!out.is_open()) {
@@ -190,7 +189,7 @@ int main() {
                     break;
                 }
 
-                case 10: // Читання ВСЬОГО масиву з файлу
+                case 10: 
                 {
                     ifstream in(FILENAME, ios::binary | ios::in);
                     if (!in.is_open()) {
@@ -224,12 +223,12 @@ int main() {
                     throw out_of_range("Невірний пункт меню! Оберіть число від 0 до 10.");
             }
         }
-        // ПЕРЕХОПЛЕННЯ ВСІХ ВИНЯТКІВ
+        
         catch (const exception& e) {
             if (cin.fail()) {
                 cin.clear();
                 cin.ignore(10000, '\n');
-                choice = -1; // Скидаємо, щоб програма не вийшла з циклу while (choice != 0)
+                choice = -1; 
             }
             cout << "\n[ВИНЯТОК]: " << e.what() << endl;
         }

@@ -118,8 +118,8 @@ Detail::Detail() {
 
 void Detail::writeToFile(ofstream& out) const {
     int nameLength = strlen(name);
-    out.write((char*)&nameLength, sizeof(nameLength)); // Довжина імені
-    out.write(name, nameLength);                       // Саме ім'я
+    out.write((char*)&nameLength, sizeof(nameLength)); // Довжина слова числом
+    out.write(name, nameLength);                       // число + Саме ім'я
     out.write((char*)&type, sizeof(type));             
     out.write((char*)&count, sizeof(count));           
     out.write((char*)&weight, sizeof(weight));         
